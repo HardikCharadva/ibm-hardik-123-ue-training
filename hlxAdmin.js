@@ -1,7 +1,8 @@
 // Make sure to run this commands in the terminal:
-// npm install   (axios and dotenv are devDependencies)
+// npm install   (axios and dotenv are dependencies)
 // add a .env file with the content: AEM_AUTH_TOKEN=your-auth-token
-// npm scripts already exist in package.json. Run the script using: npm run clear-cache or npm run reindex
+// npm scripts already exist in package.json.
+// Run the script using: npm run clear-cache or npm run reindex
 //
 // Optional path parameter (defaults to /*):
 // node hlxAdmin.js cache /specific/path

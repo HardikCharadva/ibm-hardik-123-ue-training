@@ -72,21 +72,7 @@ function createDisplay(contentFragment) {
   innerHTML
         += `<div class="content-fragment-hero">
             <div class="content-fragment-image">
-                ${imageMarkup}`
-    : '';
-  // Any element that contains a CF data property that
-  //    should be editable in the Universal Editor needs to have:
-  // data-aue-type
-  //    Tells the Universal Editor what type of form field the data is
-  // data-aue-prop
-  //    Tells the Universal Editor what property to save back to the content fragment
-  innerHTML
-        += `<div class="content-fragment-hero">
-            <div class="content-fragment-image">
-                <picture>
-                    <source srcset="${getAEMHost()}${cfPrimaryImagePath}?width=1200&format=webp&optimize=medium" type="image/webp">
-                    <img src="${getAEMHost()}${cfPrimaryImagePath}?width=1200&format=webp&optimize=medium" alt="${data[keys.title]}" loading="lazy" data-aue-type="media" data-aue-prop="${keys.primaryImage}">
-                </picture>
+                ${imageMarkup}
             </div>
             <div class="content-fragment-${keys.title}-overlay">
                 <h1 class="content-fragment-${keys.title}" data-aue-type="text" data-aue-prop="${keys.title}">${data[keys.title]}</h1>
