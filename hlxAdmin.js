@@ -1,14 +1,12 @@
 // Make sure to run this commands in the terminal:
-// npm install --save-dev dotenv axios
+// npm install   (axios and dotenv are dependencies)
 // add a .env file with the content: AEM_AUTH_TOKEN=your-auth-token
-// Add npm scripts in package.json:
-// "clear-cache": "node clearCache.js cache"
-// "reindex": "node clearCache.js reindex"
-// Then run the script using: npm run clear-cache or npm run reindex
+// npm scripts already exist in package.json.
+// Run the script using: npm run clear-cache or npm run reindex
 //
 // Optional path parameter (defaults to /*):
-// node clearCache.js cache /specific/path
-// node clearCache.js reindex /docs/*
+// node hlxAdmin.js cache /specific/path
+// node hlxAdmin.js reindex /docs/*
 
 require('dotenv').config();
 const axios = require('axios');
@@ -38,7 +36,7 @@ const operations = {
     // eslint-disable-next-line no-console
     console.error('❌ Please specify operation: cache or reindex');
     // eslint-disable-next-line no-console
-    console.error('Usage: node clearCache.js [cache|reindex] [path]');
+    console.error('Usage: node hlxAdmin.js [cache|reindex] [path]');
     process.exit(1);
   }
 

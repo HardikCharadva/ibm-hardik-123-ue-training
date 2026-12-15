@@ -28,6 +28,13 @@ function formatLabel(key) {
   return key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1');
 }
 
+/**
+ * Returns the html (or plaintext fallback) of a rich text field, or an empty string.
+ */
+function getRichText(field) {
+  return field?.html || field?.plaintext || '';
+}
+
 function createDisplay(contentFragment) {
   const { keys } = contentFragment; // String version of keys in adventureByPath query
   const { data } = contentFragment;
@@ -49,7 +56,13 @@ function createDisplay(contentFragment) {
         data-aue-type="reference" 
         data-aue-label="${data[keys.title]}">`;
   // eslint-disable-next-line no-underscore-dangle
-  const cfPrimaryImagePath = data[keys.primaryImage]._path;
+  const cfPrimaryImagePath = data[keys.primaryImage]?._path;
+  const imageMarkup = cfPrimaryImagePath
+    ? `<picture>
+                    <source srcset="${getAEMHost()}${cfPrimaryImagePath}?width=1200&format=webp&optimize=medium" type="image/webp">
+                    <img src="${getAEMHost()}${cfPrimaryImagePath}?width=1200&format=webp&optimize=medium" alt="${data[keys.title] || ''}" loading="lazy" data-aue-type="media" data-aue-prop="${keys.primaryImage}">
+                </picture>`
+    : '';
   // Any element that contains a CF data property that
   //    should be editable in the Universal Editor needs to have:
   // data-aue-type
@@ -59,13 +72,10 @@ function createDisplay(contentFragment) {
   innerHTML
         += `<div class="content-fragment-hero">
             <div class="content-fragment-image">
-                <picture>
-                    <source srcset="${getAEMHost()}${cfPrimaryImagePath}?width=1200&format=webply&optimize=medium" type="image/webp">
-                    <img src="${getAEMHost()}${cfPrimaryImagePath}?width=1200&format=webply&optimize=medium" alt="${data[keys.title]}" loading="lazy" data-aue-type="media" data-aue-prop="${keys.primaryImage}">
-                </picture>
+                ${imageMarkup}
             </div>
             <div class="content-fragment-${keys.title}-overlay">
-                <h1 class="content-fragment-${keys.title}" data-aue-type="text" data-aue-prop="${keys.title} ">${data[keys.title]}</h1>
+                <h1 class="content-fragment-${keys.title}" data-aue-type="text" data-aue-prop="${keys.title}">${data[keys.title]}</h1>
             </div>
         </div>
         <div class="content-fragment-content">
@@ -84,13 +94,13 @@ function createDisplay(contentFragment) {
             <div class="content-fragment-${keys.description}">
                   <h2>About This Adventure</h2>
                   <div class="content-fragment-${keys.description}-content" data-aue-type="richtext" data-aue-prop="${keys.description}">
-                      ${data[keys.description].html || data[keys.description].plaintext}
+                      ${getRichText(data[keys.description])}
                   </div>
               </div>
               <div class="content-fragment-${keys.itinerary}">
                   <h2>Itinerary</h2>
                   <div class="content-fragment-${keys.itinerary}-content" data-aue-type="richtext" data-aue-prop="${keys.itinerary}">
-                      ${data[keys.itinerary].html || data[keys.itinerary].plaintext}
+                      ${getRichText(data[keys.itinerary])}
                   </div>
               </div>
           </div>
@@ -115,7 +125,7 @@ export default async function decorate(block) {
     // from aem-gql-connection.js (contains author/publish endpoints)
     const contentFragment = await getAdventureByPath(cfPath);
 
-    if (!contentFragment) {
+    if (!contentFragment?.data) {
       showError(block, 'Content fragment not found');
       return;
     }

@@ -1,19 +1,28 @@
 /* Content Fragment Detail Block Styles */
-.block.content-fragment {
+.adventure-cf {
+  /* block-scoped tokens (not defined in styles.css) */
+  --cf-gray-50: #fafafa;
+  --cf-gray-100: #f3f3f3;
+  --cf-gray-200: #e0e0e0;
+  --cf-gray-300: #c8c8c8;
+  --cf-gray-600: #6b6b6b;
+  --cf-error: #dc3545;
+  --cf-heading-color: var(--dark-color);
+
   margin: 0;
   padding: 0;
   width: 100%;
 }
 
 /* Main Container */
-.content-fragment-detail {
+.adventure-cf .content-fragment-detail {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 /* Hero Section */
-.content-fragment-hero {
+.adventure-cf .content-fragment-hero {
   position: relative;
   width: 100%;
   height: 400px;
@@ -22,19 +31,19 @@
   margin-bottom: 2rem;
 }
 
-.content-fragment-image {
+.adventure-cf .content-fragment-image {
   width: 100%;
   height: 100%;
   position: relative;
 }
 
-.content-fragment-image picture {
+.adventure-cf .content-fragment-image picture {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-.content-fragment-image img {
+.adventure-cf .content-fragment-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -42,7 +51,7 @@
 }
 
 /* Title Overlay */
-.content-fragment-title-overlay {
+.adventure-cf .content-fragment-title-overlay {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -52,7 +61,7 @@
   color: white;
 }
 
-.content-fragment-title {
+.adventure-cf .content-fragment-title {
   font-size: 2.5rem;
   font-weight: 700;
   margin: 0;
@@ -61,64 +70,64 @@
 }
 
 /* Content Section */
-.content-fragment-content {
+.adventure-cf .content-fragment-content {
   padding: 0 1rem;
 }
 
 /* Details Grid */
-.content-fragment-details-grid {
+.adventure-cf .content-fragment-details-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
   margin-bottom: 3rem;
   padding: 1.5rem;
   background: var(--background-color);
-  border: 1px solid var(--color-gray-200);
+  border: 1px solid var(--cf-gray-200);
   border-radius: 8px;
 }
 
-.content-fragment-detail-item {
+.adventure-cf .content-fragment-detail-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.detail-label {
+.adventure-cf .detail-label {
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--color-gray-600);
+  color: var(--cf-gray-600);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-.detail-value {
+.adventure-cf .detail-value {
   font-size: 1.125rem;
   font-weight: 500;
-  color: var(--heading-color);
+  color: var(--cf-heading-color);
   padding: 0.5rem 0.75rem;
-  background: var(--color-gray-100);
+  background: var(--cf-gray-100);
   border-radius: 4px;
   border: 2px solid transparent;
   transition: all 0.2s ease;
 }
 
-.detail-value:focus {
+.adventure-cf .detail-value:focus {
   outline: none;
   background: white;
 }
 
 /* Content Sections */
-.content-fragment-description,
-.content-fragment-itinerary {
+.adventure-cf .content-fragment-description,
+.adventure-cf .content-fragment-itinerary {
   margin-bottom: 3rem;
 }
 
-.content-fragment-description-content h2,
-.content-fragment-itinerary-content h2 {
+.adventure-cf .content-fragment-description h2,
+.adventure-cf .content-fragment-itinerary h2 {
   font-size: 1.5rem;
   font-weight: 600;
   margin: 0 0 1rem;
-  color: var(--heading-color);
+  color: var(--cf-heading-color);
   padding-bottom: 0.5rem;
   
   &::after {
@@ -126,8 +135,8 @@
   }
 }
 
-.content-fragment-description-content,
-.content-fragment-itinerary-content {
+.adventure-cf .content-fragment-description-content,
+.adventure-cf .content-fragment-itinerary-content {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--text-color);
@@ -139,113 +148,113 @@
   transition: all 0.2s ease;
 }
 
-.content-fragment-description-content:focus,
-.content-fragment-itinerary-content:focus {
+.adventure-cf .content-fragment-description-content:focus,
+.adventure-cf .content-fragment-itinerary-content:focus {
   outline: none;
   background: white;
 }
 
 /* Rich text content styling */
-.content-fragment-description-content p,
-.content-fragment-itinerary-content p {
+.adventure-cf .content-fragment-description-content p,
+.adventure-cf .content-fragment-itinerary-content p {
   margin: 0 0 1rem;
 }
 
-.content-fragment-description-content ul,
-.content-fragment-itinerary-content ul {
+.adventure-cf .content-fragment-description-content ul,
+.adventure-cf .content-fragment-itinerary-content ul {
   margin: 0 0 1rem 1.5rem;
   padding: 0;
 }
 
-.content-fragment-description-content li,
-.content-fragment-itinerary-content li {
+.adventure-cf .content-fragment-description-content li,
+.adventure-cf .content-fragment-itinerary-content li {
   margin-bottom: 0.5rem;
 }
 
 /* Error State */
-.content-fragment-error {
+.adventure-cf .content-fragment-error {
   text-align: center;
   padding: 4rem 2rem;
-  color: var(--color-error, #dc3545);
+  color: var(--cf-error);
   font-size: 1.1rem;
-  border: 1px solid var(--color-error, #dc3545);
+  border: 1px solid var(--cf-error);
   border-radius: 8px;
   background: rgb(220 53 69 / 10%);
 }
 
 /* Empty State */
-.content-fragment-empty {
+.adventure-cf .content-fragment-empty {
   text-align: center;
   padding: 4rem 2rem;
   color: var(--text-color);
   font-size: 1.1rem;
   font-style: italic;
-  border: 2px dashed var(--color-gray-300);
+  border: 2px dashed var(--cf-gray-300);
   border-radius: 8px;
-  background: var(--color-gray-50);
+  background: var(--cf-gray-50);
 }
 
 /* Responsive Design */
 @media (width <= 768px) {
-  .content-fragment-hero {
+  .adventure-cf .content-fragment-hero {
     height: 300px;
     margin-bottom: 1.5rem;
   }
   
-  .content-fragment-title {
+  .adventure-cf .content-fragment-title {
     font-size: 2rem;
   }
   
-  .content-fragment-title-overlay {
+  .adventure-cf .content-fragment-title-overlay {
     padding: 1.5rem;
   }
   
-  .content-fragment-details-grid {
+  .adventure-cf .content-fragment-details-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
     margin-bottom: 2rem;
   }
   
-  .content-fragment-content {
+  .adventure-cf .content-fragment-content {
     padding: 0 0.5rem;
   }
   
-  .content-fragment-description,
-  .content-fragment-itinerary {
+  .adventure-cf .content-fragment-description,
+  .adventure-cf .content-fragment-itinerary {
     margin-bottom: 2rem;
   }
 }
 
 @media (width <= 480px) {
-  .content-fragment-hero {
+  .adventure-cf .content-fragment-hero {
     height: 250px;
     border-radius: 4px;
   }
   
-  .content-fragment-title {
+  .adventure-cf .content-fragment-title {
     font-size: 1.5rem;
   }
   
-  .content-fragment-title-overlay {
+  .adventure-cf .content-fragment-title-overlay {
     padding: 1rem;
   }
   
-  .content-fragment-details-grid {
+  .adventure-cf .content-fragment-details-grid {
     padding: 1rem;
   }
   
-  .detail-value {
+  .adventure-cf .detail-value {
     font-size: 1rem;
   }
 }
 
 /* Focus management for Universal Editor */
-.content-fragment-detail:focus-within {
+.adventure-cf .content-fragment-detail:focus-within {
   position: relative;
 }
 
 /* Accessibility */
-.content-fragment-title:focus {
+.adventure-cf .content-fragment-title:focus {
   outline-offset: 2px;
   background: rgb(0 124 186 / 10%);
   border-radius: 4px;
@@ -253,22 +262,22 @@
 
 /* High contrast mode support */
 @media (prefers-contrast: more) {
-  .content-fragment-details-grid,
-  .content-fragment-description-content,
-  .content-fragment-itinerary-content {
+  .adventure-cf .content-fragment-details-grid,
+  .adventure-cf .content-fragment-description-content,
+  .adventure-cf .content-fragment-itinerary-content {
     border-width: 2px;
   }
   
-  .content-fragment-title-overlay {
+  .adventure-cf .content-fragment-title-overlay {
     background: rgb(0 0 0 / 90%);
   }
 }
 
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-  .detail-value,
-  .content-fragment-description-content,
-  .content-fragment-itinerary-content {
+  .adventure-cf .detail-value,
+  .adventure-cf .content-fragment-description-content,
+  .adventure-cf .content-fragment-itinerary-content {
     transition: none;
   }
-} 
+}
